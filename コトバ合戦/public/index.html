@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>かなどく — 假名组词对战</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">かなどく</div>
+    <div class="subtitle">8×8 假名组词对战</div>
+  </header>
+
+  <main id="app">
+    <!-- ============ 菜单 ============ -->
+    <section id="view-menu" class="view">
+      <div class="panel menu-panel">
+        <h1>开始对战</h1>
+
+        <label class="field">
+          <span>你的昵称</span>
+          <input id="name-input" type="text" maxlength="20" placeholder="プレイヤー" />
+        </label>
+
+        <button id="btn-create" class="btn btn-primary">创建房间</button>
+
+        <div class="divider"><span>或加入好友的房间</span></div>
+
+        <div class="join-row">
+          <input id="join-input" type="text" maxlength="6" placeholder="房间号" class="code-input" />
+          <button id="btn-join" class="btn">加入</button>
+        </div>
+
+        <details class="rules">
+          <summary>规则说明</summary>
+          <ul>
+            <li>8×8 棋盘开局随机放 4 个平假名（不相邻、非双倍格）。</li>
+            <li>双方轮流在<strong>已有假名上下左右相邻</strong>的空格落一个平假名。</li>
+            <li>新假名与每个方向连成串的假名组成词语（仅限名词，横排左→右、竖排上→下读；片假名词汇可用，长音「ー」保留）。</li>
+            <li>至少一个方向成词才能落子；成词计分，无法成词的方向每个 -1。</li>
+            <li>计分：n 假名词得分为斐波那契第 n 项；多方向成词有额外加分。</li>
+            <li>⭐ 双倍格：落在星标格得分翻倍。</li>
+            <li>棋盘填满或双方连续跳过时结束，得分高者获胜。</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============ 等待 ============ -->
+    <section id="view-waiting" class="view hidden">
+      <div class="panel waiting-panel">
+        <h1>等待对手加入</h1>
+        <p class="room-code-label">房间号</p>
+        <div class="room-code-big" id="waiting-code">------</div>
+        <button id="btn-copy" class="btn">复制房间号</button>
+        <p class="hint">把房间号或本页链接发给好友即可对战</p>
+        <div id="waiting-players" class="players-line"></div>
+        <button id="btn-cancel-room" class="btn btn-ghost">退出房间</button>
+      </div>
+    </section>
+
+    <!-- ============ 对局 ============ -->
+    <section id="view-game" class="view hidden">
+      <div class="game-top">
+        <div class="room-tag">房间 <span id="game-room-code"></span></div>
+        <div id="turn-banner" class="turn-banner"></div>
+      </div>
+
+      <div class="game-layout">
+        <div class="left-col">
+          <div class="board-wrap">
+            <div id="board" class="board"></div>
+            <div id="feedback" class="feedback"></div>
+          </div>
+          <div class="picker-section">
+            <div class="picker-title">选择假名（先点棋盘空格，再点下方假名）</div>
+            <div id="picker" class="picker"></div>
+          </div>
+        </div>
+
+        <aside class="side side-right">
+          <div class="player-card" id="card-you">
+            <div class="player-side" id="you-side"></div>
+            <div class="player-name" id="you-name"></div>
+            <div class="player-score" id="you-score">0</div>
+            <div class="player-tag" id="you-tag"></div>
+          </div>
+          <div class="player-card" id="card-opp">
+            <div class="player-side" id="opp-side"></div>
+            <div class="player-name" id="opp-name"></div>
+            <div class="player-score" id="opp-score">0</div>
+            <div class="player-tag" id="opp-tag"></div>
+          </div>
+          <button id="btn-pass" class="btn btn-pass">跳过回合（パス）</button>
+          <div class="legend">
+            <div><span class="dot dot-red"></span> 红方</div>
+            <div><span class="dot dot-blue"></span> 蓝方</div>
+            <div><span class="dot dot-init"></span> 开局假名</div>
+            <div><span class="dot dot-bonus"></span> ⭐ 双倍格</div>
+            <div><span class="dot dot-last"></span> 上一手</div>
+          </div>
+          <div id="history" class="history"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ 结果弹窗 ============ -->
+  <div id="overlay" class="overlay hidden">
+    <div class="modal">
+      <h2 id="result-title">对局结束</h2>
+      <div id="result-body"></div>
+      <div class="modal-actions">
+        <button id="btn-again" class="btn btn-primary">再来一局</button>
+        <button id="btn-home" class="btn">返回大厅</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

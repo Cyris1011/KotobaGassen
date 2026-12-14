@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: kanadoku
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: node server/index.js
+    healthCheckPath: /api/health

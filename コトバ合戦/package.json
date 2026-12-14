@@ -1,0 +1,15 @@
+{
+  "name": "kanadoku",
+  "version": "1.0.0",
+  "description": "かなどく — 8×8 日语假名组词在线对战游戏（零依赖）",
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node scripts/selftest.mjs",
+    "words": "node scripts/generate-words.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}
